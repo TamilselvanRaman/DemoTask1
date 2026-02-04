@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Grocery Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="brand">
+          <div class="brand-logo">GM</div>
+          <div class="brand-info">
+            <div class="brand-name">Grocery Management</div>
+            <div class="brand-subtitle">Enterprise System</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="nav-item">
+          <span class="nav-label">Orders</span>
+          <span id="cart-count" class="nav-badge">0</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-label">Dashboard</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Navigation</div>
+        <div class="sidebar-item active" data-page="products">
+          <span class="item-indicator"></span>
+          Products
+        </div>
+        <div class="sidebar-item" data-page="orders">
+          <span class="item-indicator"></span>
+          Orders
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">System</div>
+        <div class="sidebar-item" data-page="settings">
+          <span class="item-indicator"></span>
+          Settings
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="content-area">
+      <!-- Products Page -->
+      <div id="products-page" class="page-content active">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-title-section">
+            <h1 class="page-title">Product Catalog</h1>
+            <p class="page-description">Manage and view all available products in the inventory system</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn-secondary">Export Data</button>
+            <button class="btn-primary">Add Product</button>
+          </div>
+        </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Products</div>
+          <div class="stat-value" id="total-products">0</div>
+          <div class="stat-change positive">+12% from last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="total-orders">0</div>
+          <div class="stat-change positive">+8% from last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low Stock Items</div>
+          <div class="stat-value" id="low-stock">0</div>
+          <div class="stat-change negative">Requires attention</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value" id="total-revenue">$0</div>
+          <div class="stat-change positive">+15% from last month</div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="content-card">
+        <div class="card-header">
+          <h2 class="card-title">Available Products</h2>
+          <div class="card-actions">
+            <input type="search" class="search-input" placeholder="Search products...">
+            <select class="filter-select">
+              <option>All Categories</option>
+              <option>Fruits</option>
+              <option>Dairy</option>
+              <option>Bakery</option>
+              <option>Meat</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="loading" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading products...</p>
+          </div>
+          <div id="products-table" class="data-table hidden"></div>
+          <div id="error" class="error-state hidden"></div>
+        </div>
+      </div>
+
+      <!-- Order Form -->
+      <div class="content-card">
+        <div class="card-header">
+          <h2 class="card-title">Create New Order</h2>
+          <p class="card-subtitle">Select product and quantity to place an order</p>
+        </div>
+        <div class="card-body">
+          <form id="order-form" class="order-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label">Product Selection</label>
+                <select id="product-select" class="field-input" required>
+                  <option value="">Select a product...</option>
+                </select>
+                <span class="field-hint">Choose from available inventory</span>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label">Quantity</label>
+                <input 
+                  type="number" 
+                  id="quantity" 
+                  class="field-input"
+                  min="1" 
+                  step="1" 
+                  placeholder="Enter quantity"
+                  required
+                >
+                <span class="field-hint">Units to order</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary">Cancel</button>
+              <button type="submit" class="btn-primary">Submit Order</button>
+            </div>
+          </form>
+
+          <div id="order-result" class="order-result hidden"></div>
+        </div>
+      </div>
+      </div>
+      <!-- End Products Page -->
+
+      <!-- Orders Page -->
+      <div id="orders-page" class="page-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-title-section">
+            <h1 class="page-title">Order History</h1>
+            <p class="page-description">View all processed orders and their status</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn-secondary">Filter Orders</button>
+            <button class="btn-primary">Export Orders</button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="orders-total-count">0</div>
+            <div class="stat-change positive">All time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Successful Orders</div>
+            <div class="stat-value" id="orders-success-count">0</div>
+            <div class="stat-change positive">Completed transactions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="orders-revenue">$0.00</div>
+            <div class="stat-change positive">From all orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Average Order</div>
+            <div class="stat-value" id="orders-average">$0.00</div>
+            <div class="stat-change positive">Per transaction</div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="content-card">
+          <div class="card-header">
+            <h2 class="card-title">All Orders</h2>
+            <div class="card-actions">
+              <input type="search" class="search-input" placeholder="Search orders..." id="search-orders-input">
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="data-table" id="orders-history-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Product</th>
+                  <th>Quantity</th>
+                  <th>Total Price</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="orders-history-tbody">
+                <tr>
+                  <td colspan="5" style="text-align: center; padding: 40px; color: var(--gray-500);">
+                    No orders placed yet. Place your first order from the Products page.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- End Orders Page -->
+
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
